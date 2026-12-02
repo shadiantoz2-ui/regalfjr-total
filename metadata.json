@@ -1,0 +1,10 @@
+{
+  "name": "regalfjr kb",
+  "description": "Imported from GitHub: shadiantoz2-ui/regalfajer",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

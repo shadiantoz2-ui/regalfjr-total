@@ -1,0 +1,217 @@
+/*
+ * Tailwind v4 entry. Keep every @import at the top. Web fonts load via <link> in __root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * رجال الفجر — "Dawn" design system.
+ * Deep pre-dawn night sky, a warm amber horizon, and mosque gold taken from the logo.
+ */
+
+@theme inline {
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-dawn: var(--dawn);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-pulse-ring: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shake: shake 0.5s ease-in-out both;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.16 0.035 258);
+  --foreground: oklch(0.95 0.015 85);
+  --card: oklch(0.21 0.04 256);
+  --card-foreground: oklch(0.95 0.015 85);
+  --popover: oklch(0.21 0.04 256);
+  --popover-foreground: oklch(0.95 0.015 85);
+  --primary: oklch(0.76 0.12 78);
+  --primary-foreground: oklch(0.18 0.035 258);
+  --primary-glow: oklch(0.86 0.12 85);
+  --secondary: oklch(0.27 0.045 254);
+  --secondary-foreground: oklch(0.93 0.02 85);
+  --muted: oklch(0.25 0.04 255);
+  --muted-foreground: oklch(0.7 0.03 250);
+  --accent: oklch(0.3 0.05 252);
+  --accent-foreground: oklch(0.95 0.015 85);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 25);
+  --success: oklch(0.72 0.15 155);
+  --success-foreground: oklch(0.16 0.035 258);
+  --dawn: oklch(0.7 0.15 55);
+  --border: oklch(0.76 0.12 78 / 16%);
+  --input: oklch(0.76 0.12 78 / 22%);
+  --ring: oklch(0.76 0.12 78);
+  --chart-1: oklch(0.76 0.12 78);
+  --chart-2: oklch(0.7 0.15 55);
+  --chart-3: oklch(0.72 0.15 155);
+  --chart-4: oklch(0.6 0.1 240);
+  --chart-5: oklch(0.85 0.08 90);
+  --sidebar: oklch(0.19 0.04 257);
+  --sidebar-foreground: oklch(0.95 0.015 85);
+  --sidebar-primary: oklch(0.76 0.12 78);
+  --sidebar-primary-foreground: oklch(0.18 0.035 258);
+  --sidebar-accent: oklch(0.27 0.045 254);
+  --sidebar-accent-foreground: oklch(0.95 0.015 85);
+  --sidebar-border: oklch(0.76 0.12 78 / 16%);
+  --sidebar-ring: oklch(0.76 0.12 78);
+
+  --gradient-gold: linear-gradient(135deg, var(--primary-glow), var(--primary) 55%, oklch(0.62 0.12 65));
+  --gradient-sky: radial-gradient(120% 70% at 50% 115%, oklch(0.62 0.16 50 / 55%) 0%, oklch(0.42 0.1 30 / 25%) 30%, transparent 62%),
+    radial-gradient(80% 50% at 50% -10%, oklch(0.32 0.07 255 / 70%) 0%, transparent 70%),
+    linear-gradient(180deg, oklch(0.13 0.03 260) 0%, oklch(0.17 0.04 256) 55%, oklch(0.2 0.05 245) 100%);
+  --gradient-card: linear-gradient(160deg, oklch(0.24 0.045 255 / 94%), oklch(0.19 0.04 257 / 94%));
+  --shadow-gold: 0 18px 50px -14px color-mix(in oklab, var(--primary) 55%, transparent);
+  --shadow-card: 0 24px 60px -30px oklch(0.05 0.02 260 / 90%);
+  --shadow-danger: 0 0 0 1px color-mix(in oklab, var(--destructive) 70%, transparent),
+    0 18px 50px -16px color-mix(in oklab, var(--destructive) 60%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-feature-settings: "tnum" 1;
+  }
+
+  body {
+    background: var(--gradient-sky);
+    min-height: 100dvh;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(1) saturate(3) hue-rotate(5deg);
+    cursor: pointer;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+
+@utility text-gradient-gold {
+  background-image: var(--gradient-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility surface {
+  background-image: var(--gradient-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+@utility shadow-danger {
+  box-shadow: var(--shadow-danger);
+}
+
+@utility stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, oklch(1 0 0 / 70%), transparent),
+    radial-gradient(1px 1px at 28% 8%, oklch(1 0 0 / 50%), transparent),
+    radial-gradient(1.5px 1.5px at 46% 22%, oklch(1 0 0 / 60%), transparent),
+    radial-gradient(1px 1px at 64% 12%, oklch(1 0 0 / 55%), transparent),
+    radial-gradient(1.5px 1.5px at 82% 26%, oklch(1 0 0 / 65%), transparent),
+    radial-gradient(1px 1px at 92% 6%, oklch(1 0 0 / 45%), transparent),
+    radial-gradient(1px 1px at 6% 40%, oklch(1 0 0 / 40%), transparent),
+    radial-gradient(1px 1px at 74% 38%, oklch(1 0 0 / 35%), transparent);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
